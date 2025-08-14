@@ -1,0 +1,620 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Abhishek Gupta - Finance Professional</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        :root {
+            --primary: #0a2647;
+            --secondary: #2c74b3;
+            --accent: #205295;
+            --light: #f8f9fa;
+            --dark: #212529;
+            --gray: #6c757d;
+            --light-gray: #e9ecef;
+        }
+        
+        body {
+            font-family: 'Lato', sans-serif;
+            line-height: 1.6;
+            color: var(--dark);
+            background-color: #f5f7fa;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        /* Header Styles */
+        header {
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            color: white;
+            padding: 2rem 0;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .header-content {
+            position: relative;
+            z-index: 2;
+        }
+        
+        .name-title {
+            text-align: center;
+            margin-bottom: 1.5rem;
+        }
+        
+        .name-title h1 {
+            font-family: 'Poppins', sans-serif;
+            font-size: 3.5rem;
+            font-weight: 700;
+            letter-spacing: 1px;
+            margin-bottom: 0.5rem;
+            text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.3);
+        }
+        
+        .name-title h2 {
+            font-size: 1.8rem;
+            font-weight: 400;
+            letter-spacing: 2px;
+            color: rgba(255, 255, 255, 0.9);
+        }
+        
+        .contact-info {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 2rem;
+            margin-top: 1rem;
+        }
+        
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 1.1rem;
+        }
+        
+        /* Section Styles */
+        section {
+            padding: 4rem 0;
+        }
+        
+        .section-header {
+            text-align: center;
+            margin-bottom: 3rem;
+            position: relative;
+        }
+        
+        .section-header h2 {
+            font-family: 'Poppins', sans-serif;
+            font-size: 2.5rem;
+            color: var(--primary);
+            display: inline-block;
+            padding-bottom: 10px;
+            position: relative;
+        }
+        
+        .section-header h2::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 4px;
+            background: var(--secondary);
+            border-radius: 2px;
+        }
+        
+        .section-content {
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            padding: 2.5rem;
+            margin-bottom: 2rem;
+        }
+        
+        /* Summary Section */
+        .summary {
+            background: white;
+            padding: 2.5rem;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            font-size: 1.1rem;
+            line-height: 1.8;
+            color: var(--dark);
+            border-left: 4px solid var(--secondary);
+        }
+        
+        /* Education Section */
+        .education-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2rem;
+        }
+        
+        .education-item {
+            background: var(--light);
+            border-radius: 8px;
+            padding: 1.5rem;
+            transition: transform 0.3s ease;
+            border: 1px solid var(--light-gray);
+        }
+        
+        .education-item:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+        }
+        
+        .education-item h3 {
+            color: var(--primary);
+            margin-bottom: 0.5rem;
+            font-size: 1.4rem;
+        }
+        
+        .education-item .date {
+            color: var(--secondary);
+            font-weight: 600;
+            margin-bottom: 1rem;
+            display: block;
+        }
+        
+        /* Skills Section */
+        .skills-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+        }
+        
+        .skill-category {
+            background: var(--light);
+            border-radius: 8px;
+            padding: 1.5rem;
+            border: 1px solid var(--light-gray);
+        }
+        
+        .skill-category h3 {
+            color: var(--primary);
+            margin-bottom: 1rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 2px solid var(--light-gray);
+        }
+        
+        .skill-list {
+            list-style-type: none;
+        }
+        
+        .skill-list li {
+            padding: 0.6rem 0;
+            display: flex;
+            align-items: center;
+        }
+        
+        .skill-list li i {
+            color: var(--secondary);
+            margin-right: 0.8rem;
+            font-size: 0.9rem;
+        }
+        
+        /* Experience Section */
+        .experience-item {
+            margin-bottom: 2.5rem;
+            padding-bottom: 2rem;
+            border-bottom: 1px dashed var(--light-gray);
+        }
+        
+        .experience-item:last-child {
+            border-bottom: none;
+            margin-bottom: 0;
+            padding-bottom: 0;
+        }
+        
+        .experience-header {
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            margin-bottom: 1rem;
+        }
+        
+        .experience-header h3 {
+            color: var(--primary);
+            font-size: 1.5rem;
+        }
+        
+        .experience-date {
+            color: var(--secondary);
+            font-weight: 600;
+        }
+        
+        .responsibilities {
+            margin-top: 1rem;
+            padding-left: 1.5rem;
+        }
+        
+        .responsibilities li {
+            margin-bottom: 0.5rem;
+        }
+        
+        .skills-gained {
+            margin-top: 1.5rem;
+            padding: 1rem;
+            background-color: rgba(44, 116, 179, 0.08);
+            border-radius: 6px;
+        }
+        
+        .skills-gained h4 {
+            color: var(--primary);
+            margin-bottom: 0.5rem;
+        }
+        
+        .skills-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+        }
+        
+        .skill-tag {
+            background: var(--secondary);
+            color: white;
+            padding: 0.4rem 0.8rem;
+            border-radius: 20px;
+            font-size: 0.9rem;
+        }
+        
+        /* Projects Section */
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2rem;
+        }
+        
+        .project-card {
+            background: white;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            transition: transform 0.3s ease;
+            border: 1px solid var(--light-gray);
+        }
+        
+        .project-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+        }
+        
+        .project-content {
+            padding: 1.5rem;
+        }
+        
+        .project-content h3 {
+            color: var(--primary);
+            margin-bottom: 0.8rem;
+            font-size: 1.4rem;
+        }
+        
+        /* Certifications Section */
+        .certifications {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+        }
+        
+        .cert-card {
+            background: white;
+            border-radius: 8px;
+            padding: 1.5rem;
+            text-align: center;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            border: 1px solid var(--light-gray);
+            transition: all 0.3s ease;
+        }
+        
+        .cert-card:hover {
+            background: var(--primary);
+            color: white;
+            transform: scale(1.05);
+        }
+        
+        .cert-card:hover h3 {
+            color: white;
+        }
+        
+        .cert-card i {
+            font-size: 2.5rem;
+            color: var(--secondary);
+            margin-bottom: 1rem;
+        }
+        
+        .cert-card:hover i {
+            color: white;
+        }
+        
+        .cert-card h3 {
+            font-size: 1.2rem;
+            margin-bottom: 0.5rem;
+            color: var(--primary);
+        }
+        
+        /* Footer */
+        footer {
+            background: var(--primary);
+            color: white;
+            text-align: center;
+            padding: 2rem 0;
+            margin-top: 3rem;
+        }
+        
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 1.5rem;
+            margin: 1.5rem 0;
+        }
+        
+        .social-links a {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            color: white;
+            transition: all 0.3s ease;
+        }
+        
+        .social-links a:hover {
+            background: var(--secondary);
+            transform: translateY(-3px);
+        }
+        
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .name-title h1 {
+                font-size: 2.5rem;
+            }
+            
+            .name-title h2 {
+                font-size: 1.4rem;
+            }
+            
+            .contact-info {
+                flex-direction: column;
+                align-items: center;
+                gap: 0.8rem;
+            }
+            
+            .section-header h2 {
+                font-size: 2rem;
+            }
+            
+            .section-content {
+                padding: 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header Section -->
+    <header>
+        <div class="container header-content">
+            <div class="name-title">
+                <h1>ABHISHEK GUPTA</h1>
+                <h2>FINANCE PROFESSIONAL</h2>
+            </div>
+            <div class="contact-info">
+                <div class="contact-item">
+                    <i class="fas fa-envelope"></i>
+                    <span>officialabhi9876@gmail.com</span>
+                </div>
+                <div class="contact-item">
+                    <i class="fas fa-map-marker-alt"></i>
+                    <span>Greater Noida, India</span>
+                </div>
+                <div class="contact-item">
+                    <i class="fab fa-linkedin"></i>
+                    <span>linkedin.com/in/abhishek-gupta-ab026126b</span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Summary Section -->
+    <section id="summary">
+        <div class="container">
+            <div class="summary">
+                <p>Motivated and detail-oriented MBA student with a strong foundation in accounting principles, financial reporting, and tax preparation. Seeking a challenging role in a dynamic professional environment where I can apply my academic knowledge, strong work ethic, and willingness to take on new responsibilities. Committed to contributing to organizational success through analytical thinking, accuracy in financial tasks, and continuous learning.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Education Section -->
+    <section id="education">
+        <div class="container">
+            <div class="section-header">
+                <h2>Education</h2>
+            </div>
+            <div class="education-grid">
+                <div class="education-item">
+                    <h3>Master of Business Administration</h3>
+                    <span class="date">2024 – 2026</span>
+                    <p>Galgotias University</p>
+                    <p>Specialization in Finance</p>
+                </div>
+                <div class="education-item">
+                    <h3>Bachelor of Commerce</h3>
+                    <span class="date">2021 – 2024</span>
+                    <p>University of Delhi</p>
+                    <p>Core subjects in Accounting and Finance</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Skills Section -->
+    <section id="skills" style="background-color: #f0f5ff;">
+        <div class="container">
+            <div class="section-header">
+                <h2>Skills & Expertise</h2>
+            </div>
+            <div class="skills-container">
+                <div class="skill-category">
+                    <h3>Financial Skills</h3>
+                    <ul class="skill-list">
+                        <li><i class="fas fa-chevron-right"></i> Financial Analysis</li>
+                        <li><i class="fas fa-chevron-right"></i> Accounting</li>
+                        <li><i class="fas fa-chevron-right"></i> Capital Budgeting</li>
+                        <li><i class="fas fa-chevron-right"></i> Tax Preparation</li>
+                        <li><i class="fas fa-chevron-right"></i> Financial Reporting</li>
+                    </ul>
+                </div>
+                <div class="skill-category">
+                    <h3>Technical Skills</h3>
+                    <ul class="skill-list">
+                        <li><i class="fas fa-chevron-right"></i> Microsoft Office (Advanced Excel)</li>
+                        <li><i class="fas fa-chevron-right"></i> Data Mining</li>
+                        <li><i class="fas fa-chevron-right"></i> CRM Systems</li>
+                        <li><i class="fas fa-chevron-right"></i> Financial Modeling</li>
+                    </ul>
+                </div>
+                <div class="skill-category">
+                    <h3>Business & Marketing</h3>
+                    <ul class="skill-list">
+                        <li><i class="fas fa-chevron-right"></i> Market Research</li>
+                        <li><i class="fas fa-chevron-right"></i> Lead Generation</li>
+                        <li><i class="fas fa-chevron-right"></i> Cold Emailing & Calling</li>
+                        <li><i class="fas fa-chevron-right"></i> Customer Acquisition</li>
+                        <li><i class="fas fa-chevron-right"></i> Business Proposal Development</li>
+                    </ul>
+                </div>
+                <div class="skill-category">
+                    <h3>Soft Skills</h3>
+                    <ul class="skill-list">
+                        <li><i class="fas fa-chevron-right"></i> Analytical Thinking</li>
+                        <li><i class="fas fa-chevron-right"></i> Team Collaboration</li>
+                        <li><i class="fas fa-chevron-right"></i> Time Management</li>
+                        <li><i class="fas fa-chevron-right"></i> Problem Solving</li>
+                        <li><i class="fas fa-chevron-right"></i> Attention to Detail</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Experience Section -->
+    <section id="experience">
+        <div class="container">
+            <div class="section-header">
+                <h2>Professional Experience</h2>
+            </div>
+            <div class="section-content">
+                <div class="experience-item">
+                    <div class="experience-header">
+                        <h3>Marketing Intern</h3>
+                        <span class="experience-date">July 2025 - August 2025</span>
+                    </div>
+                    <p><strong>Anix Global</strong></p>
+                    <p>Key responsibilities:</p>
+                    <ul class="responsibilities">
+                        <li>Conducted data mining to identify relevant audiences and potential clients for outreach</li>
+                        <li>Supported customer acquisition by researching target markets and building lead lists</li>
+                        <li>Maintained internal reports and shared weekly progress updates with the team</li>
+                        <li>Coordinated and scheduled meetings</li>
+                    </ul>
+                    <div class="skills-gained">
+                        <h4>Skills Gained:</h4>
+                        <div class="skills-tags">
+                            <span class="skill-tag">Customer Acquisition</span>
+                            <span class="skill-tag">CRM</span>
+                            <span class="skill-tag">Data Mining</span>
+                            <span class="skill-tag">Lead Generation</span>
+                            <span class="skill-tag">Team Collaboration</span>
+                            <span class="skill-tag">Time Management</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section id="projects" style="background-color: #f0f5ff;">
+        <div class="container">
+            <div class="section-header">
+                <h2>Projects</h2>
+            </div>
+            <div class="projects-grid">
+                <div class="project-card">
+                    <div class="project-content">
+                        <h3>Starbucks and Customer Satisfaction: The Role of Mobile App Integration</h3>
+                        <p>A comprehensive analysis of how Starbucks' mobile application integration impacts customer satisfaction, loyalty, and business performance. The project involved market research, data analysis, and strategic recommendations for enhancing digital customer experience.</p>
+                    </div>
+                </div>
+                <div class="project-card">
+                    <div class="project-content">
+                        <h3>Business Proposal for Sustainable Future</h3>
+                        <p>Developed a comprehensive business proposal focused on implementing sustainable practices in corporate operations. The proposal included financial projections, environmental impact assessment, and strategies for achieving long-term sustainability goals while maintaining profitability.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Certifications Section -->
+    <section id="certifications">
+        <div class="container">
+            <div class="section-header">
+                <h2>Certifications</h2>
+            </div>
+            <div class="certifications">
+                <div class="cert-card">
+                    <i class="fas fa-chart-line"></i>
+                    <h3>Fundamentals of Digital Marketing</h3>
+                </div>
+                <div class="cert-card">
+                    <i class="fas fa-tasks"></i>
+                    <h3>Project Management</h3>
+                </div>
+                <div class="cert-card">
+                    <i class="fas fa-coins"></i>
+                    <h3>Business Finance Foundation</h3>
+                </div>
+                <div class="cert-card">
+                    <i class="fas fa-medal"></i>
+                    <h3>National Financial Literacy Quiz</h3>
+                </div>
+                <div class="cert-card">
+                    <i class="fas fa-file-excel"></i>
+                    <h3>Certification in Excel</h3>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <h3>Abhishek Gupta</h3>
+            <p>Finance Professional | MBA Candidate</p>
+            <div class="social-links">
+                <a href="mailto:officialabhi9876@gmail.com"><i class="fas fa-envelope"></i></a>
+                <a href="https://www.linkedin.com/in/abhishek-gupta-ab026126b" target="_blank"><i class="fab fa-linkedin-in"></i></a>
+                <a href="#"><i class="fas fa-file-pdf"></i></a>
+            </div>
+            <p>&copy; 2025 Abhishek Gupta. All rights reserved.</p>
+        </div>
+    </footer>
+</body>
+</html>
